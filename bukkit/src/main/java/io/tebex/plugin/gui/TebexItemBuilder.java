@@ -1,5 +1,7 @@
 package io.tebex.plugin.gui;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -8,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class TebexItemBuilder {
     private TebexGuiItem guiItem;
@@ -35,11 +38,13 @@ public class TebexItemBuilder {
     public ItemStack buildItemStack() {
         ItemStack stack = new ItemStack(this.material);
         ItemMeta meta = stack.getItemMeta();
-        meta.setDisplayName(displayName);
-        meta.setLore(lore);
+        meta.displayName(displayName == null ? null : LegacyComponentSerializer.legacySection().deserialize(displayName));
+        meta.lore(lore == null ? null : lore.stream()
+                .map(line -> (Component) LegacyComponentSerializer.legacySection().deserialize(line))
+                .collect(Collectors.toList()));
         meta.addItemFlags(flags);
         if (isEnchanted) {
-            meta.addEnchant(Enchantment.PROTECTION_FIRE, 1, false);
+            meta.addEnchant(Enchantment.FIRE_PROTECTION, 1, false);
         }
         stack.setItemMeta(meta);
         return stack;

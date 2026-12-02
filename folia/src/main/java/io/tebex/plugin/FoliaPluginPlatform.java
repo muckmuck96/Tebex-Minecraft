@@ -121,7 +121,7 @@ public class FoliaPluginPlatform extends BasePluginPlatform {
 
     @Override
     public String getPluginVersion() {
-        return plugin.getDescription().getVersion();
+        return plugin.getPluginMeta().getVersion();
     }
 
     @Override

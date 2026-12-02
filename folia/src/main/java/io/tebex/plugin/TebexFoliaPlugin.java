@@ -175,10 +175,7 @@ public final class TebexFoliaPlugin extends JavaPlugin {
 
     public void registerBuyCommandIfEnabled() {
         try {
-            final Field bukkitCommandMap = Bukkit.getServer().getClass().getDeclaredField("commandMap");
-
-            bukkitCommandMap.setAccessible(true);
-            CommandMap commandMap = (CommandMap) bukkitCommandMap.get(Bukkit.getServer());
+            CommandMap commandMap = Bukkit.getCommandMap();
 
             ServerPlatformConfig config = (ServerPlatformConfig) platform.getPlatformConfig();
             if (config.isBuyCommandEnabled()) {

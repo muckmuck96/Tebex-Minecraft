@@ -26,18 +26,25 @@ plugins {
 
 rootProject.name = "TebexPlugin"
 
+// Paper port: only the Paper-relevant modules are built by default.
+// The other platforms can be enabled with -Ptebex.allPlatforms=true
 listOf(
     "sdk",
     "bukkit",
-    "bungeecord",
-    "velocity",
-    "folia",
-    "fabric-26.1",
-    "fabric-26.2",
-    "forge-1.20.1",
-    "forge-1.21.1",
-    "neoforge-1.20.2",
-    "neoforge-1.21.1",
-    "neoforge-26.1",
-    "forge-26.1"
+    "folia"
 ).forEach(::include)
+
+if (providers.gradleProperty("tebex.allPlatforms").orNull == "true") {
+    listOf(
+        "bungeecord",
+        "velocity",
+        "fabric-26.1",
+        "fabric-26.2",
+        "forge-1.20.1",
+        "forge-1.21.1",
+        "neoforge-1.20.2",
+        "neoforge-1.21.1",
+        "neoforge-26.1",
+        "forge-26.1"
+    ).forEach(::include)
+}

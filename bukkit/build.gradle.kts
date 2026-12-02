@@ -6,7 +6,7 @@ version = rootProject.version
 dependencies {
     implementation(project(":sdk"))
     implementation("com.github.cryptomorin:XSeries:9.3.1") { isTransitive = false }
-    compileOnly("org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
     compileOnly("dev.dejvokep:boosted-yaml:1.3")
 }
 

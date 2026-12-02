@@ -4,7 +4,6 @@ import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 
-import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -99,20 +98,15 @@ public class MaterialUtil {
 
     private static Material matchMaterial(String material) {
         try {
-            Method matchMaterial = Material.class.getMethod("matchMaterial", String.class);
-            return (Material) matchMaterial.invoke(null, material);
+            return Material.matchMaterial(material);
         } catch (Throwable ignored) {
             return null;
         }
     }
 
     private static Material getMaterialByLegacyId(int id) {
-        try {
-            Method getMaterial = Material.class.getMethod("getMaterial", int.class);
-            return (Material) getMaterial.invoke(null, id);
-        } catch (Throwable ignored) {
-            return null;
-        }
+        // Numeric material ids no longer exist on modern Paper versions.
+        return null;
     }
 
     private static Optional<Material> matchKnownLegacyId(int id, byte data) {

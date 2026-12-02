@@ -1,5 +1,7 @@
 package io.tebex.plugin.gui;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -21,7 +23,7 @@ public class ListingGui implements InventoryHolder {
     private HashMap<Integer, TebexGuiItem> items;
 
     public ListingGui() {
-        this.inventory = Bukkit.createInventory(this, rows*9, "");
+        this.inventory = Bukkit.createInventory(this, rows*9, Component.empty());
         this.lore = new ArrayList<>();
         this.items = new HashMap<>();
     }
@@ -35,7 +37,7 @@ public class ListingGui implements InventoryHolder {
         this.rows = rows;
 
         // Re-create the inventory after setting a new row count
-        this.inventory = Bukkit.createInventory(this, rows*9, title);
+        this.inventory = Bukkit.createInventory(this, rows*9, legacy(title));
         return this;
     }
 
@@ -45,7 +47,7 @@ public class ListingGui implements InventoryHolder {
     }
 
     public ListingGui create() {
-        this.inventory = Bukkit.createInventory(this, rows*9, this.title);
+        this.inventory = Bukkit.createInventory(this, rows*9, legacy(this.title));
         return this;
     }
 
@@ -83,7 +85,7 @@ public class ListingGui implements InventoryHolder {
             ItemMeta meta = stack.getItemMeta();
 
             if (lore.size() > 0) {
-                meta.setLore(this.lore);
+                meta.lore(this.lore.stream().map(ListingGui::legacy).toList());
             }
             
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_UNBREAKABLE);
@@ -101,6 +103,10 @@ public class ListingGui implements InventoryHolder {
 
     public void updateTitle(String replace) {
         this.title = replace;
+    }
+
+    private static Component legacy(String text) {
+        return text == null ? Component.empty() : LegacyComponentSerializer.legacySection().deserialize(text);
     }
 
     public TebexGuiItem getItemInSlot(int slot) {

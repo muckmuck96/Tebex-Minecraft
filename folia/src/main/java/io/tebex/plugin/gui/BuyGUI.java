@@ -6,7 +6,8 @@ import io.tebex.sdk.obj.Category;
 import io.tebex.sdk.obj.CategoryPackage;
 import io.tebex.sdk.obj.ICategory;
 import io.tebex.sdk.obj.SubCategory;
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -30,7 +31,7 @@ public class BuyGUI {
     public void open(Player player) {
         List<Category> categories = platform.getStoreCategories();
         if (categories == null) {
-            player.sendMessage(ChatColor.RED + "Failed to get listing. Please contact an administrator.");
+            player.sendMessage(Component.text("Failed to get listing. Please contact an administrator.", NamedTextColor.RED));
             return;
         }
 
@@ -113,8 +114,8 @@ public class BuyGUI {
                             .thenAccept(checkout -> {
                                 platform.sendCheckoutLink(player.getName(), checkout.getUrl());
                             }).exceptionally(ex -> {
-                                player.sendMessage(ChatColor.RED
-                                        + "Failed to create checkout URL. Please contact an administrator.");
+                                player.sendMessage(Component.text(
+                                        "Failed to create checkout URL. Please contact an administrator.", NamedTextColor.RED));
                                 return null;
                             });
                 })));

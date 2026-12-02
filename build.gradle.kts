@@ -165,13 +165,18 @@ subprojects {
     }
 }
 
-project(":folia") {
-    java {
-        toolchain {
-            languageVersion.set(JavaLanguageVersion.of(21))
+listOf(
+    "folia",
+    "bukkit"
+).forEach { projectName ->
+    project(":$projectName") {
+        java {
+            toolchain {
+                languageVersion.set(JavaLanguageVersion.of(25))
+            }
+            sourceCompatibility = JavaVersion.VERSION_25
+            targetCompatibility = JavaVersion.VERSION_25
         }
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
     }
 }
 
@@ -179,7 +184,7 @@ listOf(
     "fabric-26.1",
     "fabric-26.2"
 ).forEach { projectName ->
-    val fabricProject = project(":$projectName")
+    val fabricProject = findProject(":$projectName") ?: return@forEach
     fabricProject.configure<JavaPluginExtension> {
         sourceSets {
             getByName("main") {
@@ -191,7 +196,7 @@ listOf(
     }
 }
 
-project(":forge-26.1") {
+findProject(":forge-26.1")?.run {
     java {
         toolchain {
             languageVersion.set(JavaLanguageVersion.of(25))
@@ -204,7 +209,7 @@ project(":forge-26.1") {
 listOf(
     "forge-1.20.1",
 ).forEach { projectName ->
-    project(":$projectName") {
+    findProject(":$projectName")?.run {
         java {
             toolchain {
                 languageVersion.set(JavaLanguageVersion.of(17))
@@ -219,7 +224,7 @@ listOf(
     "forge-1.21.1",
     "neoforge-1.21.1"
 ).forEach { projectName ->
-    project(":$projectName") {
+    findProject(":$projectName")?.run {
         java {
             toolchain {
                 languageVersion.set(JavaLanguageVersion.of(21))

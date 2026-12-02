@@ -19,7 +19,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
@@ -174,10 +173,7 @@ public final class TebexBukkitPlugin extends JavaPlugin {
 
     public void registerBuyCommandIfEnabled() {
         try {
-            final Field bukkitCommandMap = Bukkit.getServer().getClass().getDeclaredField("commandMap");
-
-            bukkitCommandMap.setAccessible(true);
-            CommandMap commandMap = (CommandMap) bukkitCommandMap.get(Bukkit.getServer());
+            CommandMap commandMap = Bukkit.getCommandMap();
 
             ServerPlatformConfig config = (ServerPlatformConfig) platform.getPlatformConfig();
             if (config.isBuyCommandEnabled()) {
